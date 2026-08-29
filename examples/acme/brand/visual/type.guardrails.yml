@@ -1,0 +1,7 @@
+rules:
+  - id: g1
+    enabled: true
+    priority: required
+    enforcement: mechanical
+    title: Never set body below 16px
+    description: Legibility floor.

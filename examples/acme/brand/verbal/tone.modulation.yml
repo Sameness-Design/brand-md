@@ -1,0 +1,29 @@
+behavioralRules:
+  - priority: required
+    enforcement: mechanical
+    rule: No exclamation marks.
+  - priority: recommended
+    enforcement: semantic
+    rule: Lead with the finding.
+vocabulary:
+  swaps:
+    - use: use
+      not: utilize
+    - use: help
+      not: empower
+  banned:
+    - synergy
+    - game-changing
+channels:
+  - name: Social post
+    maxWords: 18
+    note: Lead with the point.
+    constraint: One idea only.
+  - name: Product UI
+    maxWords: 12
+    dimensions:
+      formal: 4
+  - name: ""
+mechanics:
+  oxford_comma: true
+  sentence_case_headings: true

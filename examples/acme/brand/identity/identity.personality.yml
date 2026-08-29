@@ -1,0 +1,12 @@
+archetype: The Sage
+traits:
+  - precise
+  - calm
+  - unhurried
+principles:
+  - type: required
+    rule: Never overstate.
+  - type: recommended
+    rule: Prefer the concrete noun.
+  - type: required
+    rule: ""

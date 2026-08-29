@@ -1,0 +1,13 @@
+- token_id: logo.primary.1
+  display_name: Primary mark
+  role: primary
+  color_mode: light
+  group_name: Core
+  asset_path: assets/logos/acme-mark-light.svg
+
+- token_id: logo.wordmark.1
+  display_name: Wordmark
+  role: wordmark
+  color_mode: dark
+  group_name: Core
+  asset_path: assets/logos/acme-wordmark-dark.svg

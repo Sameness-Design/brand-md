@@ -1,0 +1,6 @@
+unit: px
+breakpoints:
+  - label: Digital
+    minVal: 24
+  - label: ""
+    minVal: 16

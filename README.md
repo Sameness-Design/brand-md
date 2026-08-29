@@ -1,117 +1,194 @@
 # brand.md
 
-An open standard for AI-executable brand identity.
+**The open specification and toolkit for executable brand context.**
 
-`brand.md` is a structured Markdown file that gives AI tools the context they need to write, design, generate, and build on brand. It is intended to live at the root of a project, next to files like `llms.txt`, `design.md`, `CLAUDE.md`, or `.cursorrules`.
+Author your brand once. Compile context every AI tool can execute.
 
-Most brand guidelines describe a brand for humans. `brand.md` is built for AI systems that need to act on brand guidance.
+```bash
+npx brand-context init
+npx brand-context build
+```
 
-## Why It Exists
+You get `brand.md` and `design-tokens.json`, built from source files you own,
+with no account and no service.
 
-AI tools can read a brand PDF, website, or portal, but they still miss the hidden decisions that make a brand coherent:
+---
 
-- why a color was chosen, not just its hex value
-- what a voice trait means in behavior, not just as an adjective
-- which tokens are allowed to pair, inherit, or override each other
-- how imagery should be prompted and what it must avoid
-- where brand identity ends and UI implementation begins
+## The problem
 
-`brand.md` solves this by making brand identity portable, structured, and executable.
+Your brand guidelines describe your brand to a person. An AI cannot act on them.
 
-## The Core Idea
+Give a model `#184F35` and ask for a hero image. It has never seen a hex code.
+It has seen thousands of images captioned "British racing green". So it produces
+some other green — usually brighter, because that is where "green" sits in
+training data. Give it `Neue Haas Grotesk` for a design it renders without that
+font, and it substitutes something with no relationship to the original.
 
-Every meaningful brand element should carry three layers:
+Nothing is broken. Every tool did what it was told. The brand still drifts,
+every time, in every tool, and nobody catches it until it ships.
 
-| Layer | Purpose | Examples |
+## What this fixes
+
+`brand.md` is an open specification for writing a brand down so that machines
+can execute it. Every element carries three layers:
+
+| Layer | Answers | Example |
 |---|---|---|
-| Precision Layer | Exact values AI and code can verify | Hex values, token IDs, font families, motion durations, minimum logo sizes |
-| Semantic Layer | Meaning AI can use while generating | Color descriptors, voice behavior, mood keywords, image prompts, comparable fonts |
-| Relationship Layer | Governance and selection logic | Depends-on rules, approved pairings, channel deltas, inheritance, misuse rules |
+| **Precision** | What is the exact value? | `#184F35`, `700`, `240ms` |
+| **Semantic** | What does it mean? | "deep forest green", nearest established name "British racing green", avoid "hunter green, olive" |
+| **Relationship** | When does it apply, and what governs it? | approved pairs, surfaces, the identity decision constraining it |
 
-The Semantic Layer is the key difference between a brand file AI can read and one it can execute.
+The precision layer is what every brand document already has. The semantic layer
+is what makes it executable. The relationship layer is what stops a model
+combining two things that should never meet.
 
-## Quick Example
+## What you get
 
-Hex-only brand guidance:
-
-```markdown
-- Primary green: #184F35
-- Usage: headings and CTAs
+```
+dist/brand.md              the readable, AI-executable guideline
+dist/design-tokens.json    DTCG tokens for your build pipeline
 ```
 
-AI-executable brand guidance:
+`brand.md` is written for a model to act on. It carries the values, the meaning,
+the pairing rules — and, just as importantly, explicit statements about what the
+brand has *not* defined:
 
-```markdown
-- Token: color.primary.deep-forest
-- Hex: #184F35
-- AI-optimized name: dark British racing green
-- Image prompt: dark British racing green, deep forest tone, muted and natural
-- Avoid confusing with: hunter green, olive, bright forest green
-- Mood: grounded, natural, premium, quiet confidence
-- Usage: primary CTAs, brand headlines, key UI emphasis
-- Accessibility: use with white text only after contrast check
+> Status: not defined for this brand. Do not invent Video guidance; ask for
+> direction instead.
+
+That sentence is the point. Silence is what lets a model fill a gap with
+something plausible and wrong.
+
+## How it works
+
+You write small YAML files. The compiler does the rest.
+
+```
+brand/
+├── brand.yml                     name and description
+├── foundation/
+│   ├── colors.yml                the hex values
+│   ├── types.yml                 the fonts
+│   ├── logos.yml                 the marks
+│   └── motions.yml               duration and easing
+├── identity/                     what the brand is
+├── verbal/                       how it speaks
+├── visual/                       colour, logo and typeface
+└── motion/                       how it moves
 ```
 
-The first version names a value. The second version prevents AI drift.
+Every file is optional except `brand.yml`. A brand that defines colour and voice
+and nothing else is a real, useful brand file — and honest about its size.
 
-## Where brand.md Fits
+## What it covers
 
-| File | Layer | Answers | Consumed by |
-|---|---|---|---|
-| `llms.txt` | Discovery | Where is this brand's AI-readable data? | Crawlers, agents, LLMs |
-| `brand.md` | Identity | What is this brand and how does it think, speak, and look? | LLMs, image generators, content tools, coding agents |
-| `design.md` | UI execution | How should this product interface be built? | Coding assistants, UI tools |
-| `skills.md` | Procedures | How should specific tasks be performed? | Agents and workflow tools |
-| `CLAUDE.md` / `.cursorrules` | Project overrides | What should this assistant know in this repo? | Coding assistants |
+The toolkit scaffolds and teaches **the part of the specification a person can answer
+in conversation** — 21 blocks:
 
-`brand.md` is upstream of `design.md`. Brand identity defines intent and constraints. Design systems execute those constraints in components, layouts, and code.
+| | |
+|---|---|
+| **Identity** | essence, purpose and values, positioning, personality, decisions |
+| **Voice** | voice identity, dimensions, tone modulation, tone samples, audience |
+| **Colour** | palette, proportion, approved combinations |
+| **Logo** | variants, minimum size, misuse |
+| **Type** | typeface, guardrails |
+| **Motion** | principles, motion tokens, safety rules |
 
-## Repository Structure
+Ten blocks sit outside that: gradients, colour scales, the type scale and style
+system, logo clearspace and partnership, motion prompt scaffolding. They are not
+missing — they compile, and `init --full` stubs them out. They are simply not
+things you *know*. You build a type scale and adjust it at real sizes; you do
+not recall one. That work wants a canvas, and doing it in a text file produces
+confident guesses, which is the one outcome `brand.md` exists to prevent.
 
-```text
-brand-md/
-├── README.md
-├── brand.md
-├── spec/
-│   └── brand-md.md
-├── brands/
-│   ├── OFFICIAL.md
-│   └── examples/
-│       ├── acme-saas/
-│       │   └── brand.md
-│       ├── nova-agency/
-│       │   └── brand.md
-│       └── fold-consumer/
-│           └── brand.md
-├── SEMANTIC-LAYER.md
-├── COMPARISON.md
-├── CONTRIBUTING.md
-└── LICENSE
+A brand exported from a full authoring tool round-trips through this toolkit
+unchanged, all 31 blocks intact.
+
+### You do not have to write it alone
+
+`init` drops an agent prompt pack into your source directory. Hand
+`brand/AGENTS.md` to Claude Code, Cursor, or whatever you use. It interviews
+you, writes the files, and fills in the semantic layer — the nearest established
+colour names, the comparable fonts, the prompt fragments, the scored voice
+examples — from facts you gave it.
+
+It is instructed never to invent a brand fact. Colours, fonts, values and claims
+come from you; only their machine-readable descriptions are generated.
+
+## Commands
+
+```bash
+brand-context init                     scaffold a source tree + the prompt pack
+brand-context init --full              scaffold every block type
+brand-context validate                 check the source; --strict to fail on gaps
+brand-context build                    compile both outputs
+brand-context build --scope identity,voice
+brand-context check                    fail if committed output has drifted
 ```
 
-## What This Repo Is
+`check` is the one to put in CI. A `brand.md` committed to a repository is read
+by every agent that touches it, so one that has drifted from its source is worse
+than no file at all — it is confidently wrong.
 
-This repo is a standard and reference implementation for `brand.md`.
+## Is this the same as the Sameness export?
 
-It includes:
+Yes, for these two formats, and it is tested rather than asserted.
 
-- the `brand.md` specification
-- the Semantic Layer model
-- context for how `brand.md` relates to `llms.txt`, `design.md`, and agent instruction files
-- fictional examples that demonstrate the format
-- a registry model for official brand-owned files
+`tests/parity/` runs the Sameness platform's own PHP normalizer and this
+TypeScript implementation over identical fixtures and requires the JSON to match
+byte for byte, across all 31 block types.
 
-## What This Repo Is Not
+Four things differ, all because a local build has no server: the scope guide
+describes a CLI flag instead of a URL parameter, the source-of-truth section
+names local files instead of hosted endpoints, the asset summary reads a local
+directory, and there is no published-page section because there are no hosted
+pages. Each is marked in the renderer where it happens.
 
-This repo is not a scraped library of famous brands.
+## What Sameness adds
 
-A website is one public channel. It can show a brand's surface execution, but it cannot reveal the full brand intelligence underneath: positioning, voice governance, channel rules, campaign direction, internal guardrails, or strategic rationale.
+The specification and toolkit are open. What a file cannot do is stay true.
 
-Legitimate `brand.md` files should come from inside the brand or from a brand system built with the brand team's input.
+A `brand.md` is a snapshot of a brand at the moment someone ran a build. Three
+things break it, and none of them are technical problems.
 
-## Generate A brand.md
+**It goes stale silently.** The palette changes in a meeting. The file in your
+repo does not, nothing flags it, and every agent reading it keeps producing last
+quarter's brand — confidently, because the file says so.
 
-Sameness generates `brand.md` from a structured brand graph, including precision, semantic, and relationship layers for identity, voice, color, typography, logo, motion, imagery, video, and audio.
+**The people who own the brand cannot edit it.** Brand lives with marketing and
+design. YAML behind a pull request does not. In practice that means either
+engineering becomes a bottleneck on every brand change, or the brand team keeps
+a separate document that quietly becomes the real one.
 
-Further reading: [What is brand.md?](https://www.sameness.co/blog/what-is-brand-md)
+**Reading a brand is not governing one.** Retrieval is passive: it tells an
+agent what the brand is and nothing about what shipped. Checking output against
+the brand, auditing a campaign afterwards, catching drift before it goes out —
+that needs history and state, not a file.
 
+Sameness is the platform for operating brand context across an organisation. It
+adds team-facing authoring, hosted and versioned context, managed distribution,
+access control, and workflows that a static file cannot provide.
+
+The format belongs to everyone. Running it inside an organisation is the product.
+
+## Packages
+
+| Package | Purpose |
+|---|---|
+| [`brand-context`](packages/cli) | the CLI |
+| [`@sameness/brand-context-core`](packages/core) | normalize, assemble, lint, render |
+| [`@sameness/brand-context-schema`](packages/schema) | block registry, vocabularies, source schemas |
+
+## Documentation
+
+- [The specification](spec/brand-md.md) — the three layers, the envelope, the block catalogue
+- [Source format](spec/source-format.md) — what you author
+- [Changelog and known gaps](spec/CHANGELOG.md) — including the parts of the contract that are still incomplete
+- [Examples](examples) — a fully worked fictional brand, and the smallest one that compiles
+
+## Licence
+
+Code is [Apache 2.0](LICENSE). The specification text is
+[CC BY 4.0](LICENSE-SPEC). Fork it, implement it, compete with us on it.
+
+`brand.md` is maintained by [Sameness](https://sameness.design).

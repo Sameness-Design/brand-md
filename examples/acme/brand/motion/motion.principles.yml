@@ -1,0 +1,14 @@
+philosophy: Motion explains, it does not decorate.
+brandAnalogy: A calm elevator.
+notThis: A bouncing notification.
+descriptors:
+  - settled
+  - deliberate
+antiDescriptors:
+  - bouncy
+  - springy
+behavioralConstraints:
+  - priority: required
+    enforcement: mechanical
+    title: Never exceed 400ms
+    description: Longer reads as lag.

@@ -1,0 +1,6 @@
+essential:
+  - Loading indicators
+decorative:
+  - Hover lifts
+  - Parallax
+reducedMotionRule: Replace all decorative motion with an instant state change.

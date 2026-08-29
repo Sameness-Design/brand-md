@@ -1,0 +1,12 @@
+autoRules:
+  - variant: stretch
+    type: Stretching
+    machine: aspect_ratio != 1
+    note: Never distort.
+    sev: forbidden
+    enabled: true
+customRules:
+  - type: Recolouring
+    machine: fill != token
+    note: Use approved variants.
+    sev: discouraged

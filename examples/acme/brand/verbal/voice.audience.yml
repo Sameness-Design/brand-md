@@ -1,0 +1,21 @@
+segments:
+  - id: seg-1
+    name: Design system owner
+    role:
+      - Head of Design
+    roleContext: Owns the system.
+    knowledgeLevel: expert
+    assumedKnowledge:
+      - design tokens
+      - WCAG
+    doNotAssume:
+      - our product vocabulary
+    contentObjective: validate
+    emotionalPosture:
+      - sceptical
+      - time-poor
+    fear: Another tool that adds work.
+    want: Governed consistency.
+    promptFragment: Write for a senior design system owner who is short on time.
+defaultSegment: seg-1
+clarificationPrompt: Which audience is this for?

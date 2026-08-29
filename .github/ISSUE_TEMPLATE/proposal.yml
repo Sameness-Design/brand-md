@@ -1,0 +1,42 @@
+name: Specification proposal
+description: Propose a source-format, export-contract, block, or vocabulary change.
+title: "[Proposal]: "
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals should describe the interoperability problem before the preferred solution. Contract changes require coordinated implementation and a versioned changelog entry.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Interoperability problem
+      description: What can producers or consumers not express or execute today?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Concrete example
+      description: Show a fictional source and the desired normalized or rendered result.
+    validations:
+      required: true
+  - type: dropdown
+    id: boundary
+    attributes:
+      label: Contract boundary
+      options:
+        - Source format
+        - Export contract
+        - Both
+        - Documentation only
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility considerations
+      description: Which existing producers, consumers, or files could this affect?
+    validations:
+      required: true

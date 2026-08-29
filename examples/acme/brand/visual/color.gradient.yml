@@ -1,0 +1,17 @@
+gradients:
+  - id: grad-1
+    name: Canopy
+    type: linear
+    angle: 135
+    colorSpace: sRGB
+    stops:
+      - hex: 184F35
+        position: 0
+      - hex: F4F1EA
+        position: 100
+    mood: natural, deep, calm
+    promptFrag: a deep forest-to-bone gradient
+    negativePrompt: neon, rainbow
+  - id: grad-2
+    stops:
+      - hex: 184F35

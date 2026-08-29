@@ -1,0 +1,17 @@
+clearspaces:
+  - mode: simple
+    multiplier: 0.5
+    lockupName: logo.primary.1
+    note: Default.
+  - mode: detail
+    multiplier: 1
+    symbolName: mark.svg
+    symbolWidth: 24
+    symbolHeight: 24
+  - mode: custom
+    multiplier: 1.5
+    refBox:
+      top: 0.8
+      bottom: 0.8
+      left: -1
+      right: 2

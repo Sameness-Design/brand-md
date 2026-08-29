@@ -1,0 +1,6 @@
+note: Unregistered block type — must pass through untouched.
+arbitrary:
+  nested:
+    - values
+    - 1
+    - true

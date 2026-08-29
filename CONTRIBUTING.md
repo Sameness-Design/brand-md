@@ -1,48 +1,75 @@
 # Contributing
 
-Thanks for helping shape `brand.md`.
+```bash
+npm install
+npm run build
+npm test
+```
 
-This repo is standard-first. Contributions should improve the spec, explain the Semantic Layer, or add clearly labeled examples.
+Node 20 or newer. No global tooling to install.
 
-## What To Contribute
+## Layout
 
-Good contributions include:
+```
+packages/schema   block registry, vocabularies, source schemas — one dependency
+packages/core     normalize → assemble → lint → render
+packages/cli      init, validate, build, check
+spec/             the standard (CC BY 4.0)
+examples/         built and committed; tests fail if they drift
+tests/parity/     differential suite against the reference implementation
+```
 
-- spec clarifications
-- new Semantic Layer fields
-- better examples
-- comparison notes for adjacent context files
-- AI failure modes and prevention fields
-- official brand registry entries submitted by the brand owner
+## The rule that matters
 
-## Example Rules
+**Output parity with the reference implementation is the product.**
 
-Examples must be fictional unless the brand owner explicitly contributes or approves the file.
+If a change alters the bytes of `brand.md` or `design-tokens.json`, it needs a
+matching change on the Sameness platform, or it is a bug — even when it is an
+improvement. A file that is better but different breaks the one promise this
+project makes.
 
-Do not submit scraped `brand.md` files for famous brands.
+Run the parity suite before proposing a renderer or normalizer change:
 
-A website can show visible execution, but it cannot reveal full brand intelligence. This standard should not imply authority where there is none.
+```bash
+SAMENESS_PATH=/path/to/sameness-saas npm run test:parity
+```
 
-## Official Brand Entries
+Without a platform checkout it skips, and the committed golden files in
+`examples/` are your net. Rebuild them with:
 
-Official entries belong in `brands/OFFICIAL.md`.
+```bash
+node packages/cli/dist/index.js build --cwd examples/acme
+node packages/cli/dist/index.js build --cwd examples/minimal
+```
 
-Each entry should include:
+Commit the result and explain the diff in the PR. An unexplained diff in a
+golden file is the thing reviewers should stop on.
 
-- brand name
-- official `brand.md` URL
-- source or owner
-- whether it was generated with Sameness
-- date added
+## Adding a block type
 
-Official entries should link to the brand's own hosted file whenever possible.
+1. It has to exist in the platform's `config/blocks.php` first. This repository
+   tracks that registry; it does not fork it.
+2. Regenerate `packages/schema/src/blocks.data.ts` from it.
+3. Write the normalizer in `packages/core/src/normalizer/`.
+4. Add a fixture to `tests/parity/fixtures/blocks.json`, including malformed
+   members — empty ids, missing refs, wrong types. The edges are where two
+   implementations drift.
+5. Run the parity suite.
 
-## Pull Request Checklist
+## PHP semantics
 
-- The contribution supports AI-executable brand identity.
-- Fictional examples are clearly labeled.
-- Official examples have clear ownership or authorization.
-- New fields explain what AI failure they prevent.
-- Markdown headings are stable and readable.
-- No scraped private or implied-authority brand intelligence is included.
+The reference is PHP and its coercion rules reach the output. `(object) []`
+serialises as `{}`; an `array_filter()` that removes every key serialises as
+`[]`. `packages/core/src/php.ts` keeps the two apart, and the tests assert on
+serialised JSON rather than object equality so the difference cannot pass
+unnoticed.
 
+Use those helpers rather than reaching for the idiomatic TypeScript. Several of
+them look wrong in isolation — `slug('')` returns `'channel'` — and are load
+bearing. Where that is true, the comment says so.
+
+## Style
+
+Match the surrounding code. Comments explain why, not what; the code already
+says what. If a piece of behaviour looks like a bug and is deliberate, say so at
+the point it happens, because the next person will otherwise fix it.

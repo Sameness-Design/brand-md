@@ -1,0 +1,16 @@
+id: img.editorial
+label: Editorial photography
+applies_to: [website, social_post, presentation]
+analysis:
+  subject: Real people at work, mid-action, never posed to camera.
+  composition: Off-centre subject, generous negative space, eye level.
+  lighting: Available light, soft directional. No on-camera flash.
+  palette: Muted naturals that sit beside color.primary.1 without competing.
+  post: Minimal grade. No heavy contrast curves, no vignette.
+  prompt_fragment:
+    positive: >-
+      documentary editorial photograph, available light, natural muted tones,
+      shallow depth of field, candid mid-action
+    negative: >-
+      stock photo, staged smiling, direct eye contact, heavy vignette, HDR,
+      oversaturated

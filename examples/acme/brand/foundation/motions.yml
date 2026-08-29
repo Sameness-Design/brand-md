@@ -1,0 +1,19 @@
+- token_id: motion.standard.1
+  display_name: Standard
+  role: standard
+  value_ms: 300
+  x1: 0.4
+  y1: 0.0
+  x2: 0.2
+  y2: 1.0
+  description: Ordinary state changes.
+
+- token_id: motion.entrance.1
+  display_name: Entrance
+  role: entrance
+  value_ms: 240
+  x1: 0.0
+  y1: 0.0
+  x2: 0.2
+  y2: 1.0
+  description: Elements arriving on screen.

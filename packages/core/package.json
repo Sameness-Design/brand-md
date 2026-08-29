@@ -1,0 +1,37 @@
+{
+  "name": "@sameness/brand-context-core",
+  "version": "1.0.0",
+  "description": "Normalize, assemble, lint and render Brand Context sources into brand.md and design tokens.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sameness-Design/brand.md.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/Sameness-Design/brand.md",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "dependencies": {
+    "@sameness/brand-context-schema": "1.0.0",
+    "yaml": "^2.6.1"
+  }
+}

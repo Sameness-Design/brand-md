@@ -1,0 +1,14 @@
+sets:
+  - id: set-web
+    name: Website stack
+    contexts:
+      - website
+    levels:
+      - styleRef: type.style.h1
+        styleName: Heading 1
+      - styleId: type.style.body
+        styleName: Body
+    dont_examples:
+      - label: Skipped level
+        desc: H1 straight to body.
+    body: type.style.body

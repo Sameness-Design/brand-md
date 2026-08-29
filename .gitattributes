@@ -1,0 +1,4 @@
+# The reference renderer uses two trailing spaces for Markdown hard breaks in
+# generated brand.md headers. Preserve those contract bytes without treating
+# the committed golden files as whitespace errors.
+examples/*/dist/brand.md whitespace=-trailing-space

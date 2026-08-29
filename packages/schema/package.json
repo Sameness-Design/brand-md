@@ -1,0 +1,36 @@
+{
+  "name": "@sameness/brand-context-schema",
+  "version": "1.0.0",
+  "description": "Block registry, vocabularies and source-file schemas for brand.md.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sameness-Design/brand.md.git",
+    "directory": "packages/schema"
+  },
+  "homepage": "https://github.com/Sameness-Design/brand.md",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  }
+}

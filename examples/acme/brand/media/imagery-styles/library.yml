@@ -1,0 +1,28 @@
+label: Imagery
+styles:
+  - id: style-editorial
+    name: Editorial
+    medium: photography
+    description: How Acme shows people doing the work.
+    usage: Case studies, about pages, conference decks.
+    applies_to: [website, presentation]
+    image_dna_ref: img.editorial
+    images:
+      - path: assets/imagery/editorial-01.jpg
+        caption: Approved reference — note the off-centre framing.
+    mood: [candid, considered]
+    characteristics: [available light, muted palette]
+    keywords: [documentary, workplace]
+
+  - id: style-diagram
+    name: System diagrams
+    medium: illustration
+    description: Flat structural diagrams for explaining the model.
+    usage: Documentation and technical posts.
+    applies_to: [website]
+    images:
+      - path: assets/imagery/diagram-01.svg
+        caption: Two-colour, no gradients, labelled nodes.
+    mood: [precise, plain]
+    characteristics: [flat, two-colour]
+    keywords: [diagram, architecture]

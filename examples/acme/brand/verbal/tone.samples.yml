@@ -1,0 +1,26 @@
+sampleSets:
+  - id: s1
+    channel: email
+    audienceRef: seg-1
+    intentBrief: Welcome a new workspace owner.
+    do:
+      text: Your workspace is ready.
+      whyMechanical: Six words, no adverbs.
+      whySemantic: States the fact and stops.
+    dont:
+      text: WELCOME!!! We are SO excited to have you!!!
+      failureModes:
+        - shouty
+        - generic
+      whyMechanical: Three exclamation marks.
+      whySemantic: Performs enthusiasm instead of being useful.
+      rewriteDelta: Cut the exclamation marks; state what is ready.
+    closeButNotQuite:
+      text: Hi there, your workspace is all set up and ready to go.
+      note: Padding before the fact.
+  - id: s2
+    do:
+      text: Only one side written.
+driftSignals:
+  - emoji creep
+  - exclamation marks returning

@@ -1,0 +1,26 @@
+colors:
+  - id: color.primary.1
+    title: Deep Forest
+    hex: 184F35
+    role: primary
+    proportion: 60
+    apiData:
+      ai_optimised_name: deep forest green
+      name: British racing green
+      pantone: 3435 C
+      perceptual_descriptors:
+        - deep
+        - muted
+        - natural
+      mood_associations:
+        - premium
+        - grounded
+      prompt_fragment:
+        positive: dark British racing green
+        negative: hunter green, olive
+      drift_warnings:
+        - Do not drift toward olive.
+  - id: color.neutral.1
+    title: Bone
+    hex: F4F1EA
+    role: neutral

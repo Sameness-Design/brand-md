@@ -1,0 +1,17 @@
+- token_id: color.primary.1
+  display_name: Deep Forest
+  hex: '#184F35'
+  role: primary
+  group_name: Core
+
+- token_id: color.neutral.1
+  display_name: Bone
+  hex: '#F4F1EA'
+  role: neutral
+  group_name: Core
+
+- token_id: color.accent.1
+  display_name: Bronze
+  hex: '#A9752F'
+  role: accent
+  group_name: Expressive

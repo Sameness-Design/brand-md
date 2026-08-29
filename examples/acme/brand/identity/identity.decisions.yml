@@ -1,0 +1,13 @@
+source_story:
+  title: Origin
+  text: Founded to end brand drift.
+decisions:
+  - title: One green, never two
+    because: Recognition compounds; a second green halves it.
+    governs:
+      - color.palette
+      - color.combination
+  - title: No exclamation marks
+    because: Calm reads as certain.
+    governs:
+      - tone.modulation

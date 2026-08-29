@@ -1,0 +1,15 @@
+steps:
+  - id: type.scale.xl
+    px: 48
+    mob: 32
+    tab: 40
+    usage: Page titles
+    isBase: false
+  - id: type.scale.base
+    px: 16
+    mob: 16
+    usage: Body
+    isBase: true
+scaleMode: modular
+scaleBase: 16
+scaleRatio: "1.25"

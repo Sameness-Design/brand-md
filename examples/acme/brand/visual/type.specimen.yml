@@ -1,0 +1,11 @@
+featuredTokens:
+  - tokenId: type.display.1
+    family: Geist
+    label: Display
+    fallback:
+      - Arial
+    weights:
+      - 400
+      - 700
+activeTokenId: type.display.1
+activeGlyph: Aa

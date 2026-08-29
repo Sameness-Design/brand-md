@@ -1,0 +1,24 @@
+pairs:
+  - id: p1
+    bgId: color.primary.1
+    fgId: color.neutral.1
+    pairType: primary
+    useCase: Primary CTA
+    recommendations:
+      - buttons
+      - headers
+  - id: p2
+    bgId: color.neutral.1
+    fgId: color.primary.1
+    pairType: inverse
+    useCase: Body text on light surfaces
+    recommendations:
+      - long-form content
+  - id: p3
+    bgId: color.primary.1
+    fgId: color.accent.1
+    pairType: expressive
+    useCase: Accent detail on dark surfaces only
+    recommendations:
+      - rules
+      - small marks

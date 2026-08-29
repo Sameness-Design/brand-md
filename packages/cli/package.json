@@ -1,0 +1,45 @@
+{
+  "name": "brand-context",
+  "version": "1.0.0",
+  "description": "Author your brand once. Compile brand.md and design tokens every AI tool can execute.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "brand-context": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "keywords": [
+    "brand",
+    "brand.md",
+    "design-tokens",
+    "ai",
+    "llm",
+    "brand-guidelines",
+    "context"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sameness-Design/brand.md.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/Sameness-Design/brand.md",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "dependencies": {
+    "@sameness/brand-context-core": "1.0.0",
+    "@sameness/brand-context-schema": "1.0.0",
+    "yaml": "^2.6.1"
+  }
+}

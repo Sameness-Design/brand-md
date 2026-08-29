@@ -1,0 +1,21 @@
+tokens:
+  - id: motion.standard.1
+    ms: 300
+    x1: 0.4
+    y1: 0
+    x2: 0.2
+    y2: 1
+    validIn:
+      - toggles
+    usageNote: Ordinary state changes.
+  - id: motion.entrance.1
+    ms: 240
+    x1: 0
+    y1: 0
+    x2: 0.2
+    y2: 1
+    desc: Elements arriving.
+defaultToken: motion.standard.1
+cssPropertyRules:
+  - property: transform
+    allowed: true

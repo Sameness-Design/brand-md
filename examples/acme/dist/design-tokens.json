@@ -1,0 +1,154 @@
+{
+  "$extensions": {
+    "sameness": {
+      "brand_version": "1.0.0",
+      "export_version": "1.0",
+      "contract_version": "2026-07-30",
+      "generated_at": "2026-08-29T05:09:35.975Z"
+    }
+  },
+  "color": {
+    "primary": {
+      "1": {
+        "$type": "color",
+        "$value": "#184F35",
+        "$extensions": {
+          "sameness": {
+            "token_id": "color.primary.1",
+            "role": "primary",
+            "group": "Core"
+          }
+        }
+      }
+    },
+    "neutral": {
+      "1": {
+        "$type": "color",
+        "$value": "#F4F1EA",
+        "$extensions": {
+          "sameness": {
+            "token_id": "color.neutral.1",
+            "role": "neutral",
+            "group": "Core"
+          }
+        }
+      }
+    },
+    "accent": {
+      "1": {
+        "$type": "color",
+        "$value": "#A9752F",
+        "$extensions": {
+          "sameness": {
+            "token_id": "color.accent.1",
+            "role": "accent",
+            "group": "Expressive"
+          }
+        }
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Geist",
+          "fontWeight": 700,
+          "fontStyle": "normal"
+        },
+        "$extensions": {
+          "sameness": {
+            "token_id": "type.display.1",
+            "role": "display",
+            "roles": [
+              "display",
+              "headline"
+            ]
+          }
+        }
+      }
+    },
+    "body": {
+      "1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Geist",
+          "fontWeight": 400,
+          "fontStyle": "normal"
+        },
+        "$extensions": {
+          "sameness": {
+            "token_id": "type.body.1",
+            "role": "body",
+            "roles": [
+              "body"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "logo": {
+    "primary": {
+      "1": {
+        "$type": "asset",
+        "$value": "assets/logos/acme-mark-light.svg",
+        "$extensions": {
+          "sameness": {
+            "token_id": "logo.primary.1",
+            "role": "primary",
+            "color_mode": "light",
+            "format": "svg",
+            "display_name": "Primary mark"
+          }
+        }
+      }
+    },
+    "wordmark": {
+      "1": {
+        "$type": "asset",
+        "$value": "assets/logos/acme-wordmark-dark.svg",
+        "$extensions": {
+          "sameness": {
+            "token_id": "logo.wordmark.1",
+            "role": "wordmark",
+            "color_mode": "dark",
+            "format": "svg",
+            "display_name": "Wordmark"
+          }
+        }
+      }
+    }
+  },
+  "motion": {
+    "motion_standard_1": {
+      "$type": "transition",
+      "$value": {
+        "duration": "300ms",
+        "timingFunction": "cubic-bezier(0.4,0,0.2,1)"
+      },
+      "$extensions": {
+        "sameness": {
+          "token_id": "motion.standard.1",
+          "role": "standard",
+          "description": "Ordinary state changes."
+        }
+      }
+    },
+    "motion_entrance_1": {
+      "$type": "transition",
+      "$value": {
+        "duration": "240ms",
+        "timingFunction": "cubic-bezier(0,0,0.2,1)"
+      },
+      "$extensions": {
+        "sameness": {
+          "token_id": "motion.entrance.1",
+          "role": "entrance",
+          "description": "Elements arriving on screen."
+        }
+      }
+    }
+  }
+}

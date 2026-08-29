@@ -1,0 +1,57 @@
+name: Bug report
+description: Report incorrect validation, compilation, output, or CLI behaviour.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve brand.md. Use fictional or redacted brand data in public reports.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `brand-context --version` or the installed package version.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - Source schema
+        - Normalization
+        - brand.md output
+        - Design-token output
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include commands and the smallest fictional source that demonstrates the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_data
+    attributes:
+      label: Public-data check
+      options:
+        - label: This report contains no credentials, private customer data, or proprietary source files.
+          required: true

@@ -1,0 +1,44 @@
+styles:
+  - styleId: type.style.h1
+    name: Heading 1
+    role: display
+    faceRef: type.display.1
+    faceFamily: Geist
+    fontValue: geist
+    sizeRef: type.scale.xl
+    sizePx: 48
+    mobPx: 32
+    weight: 700
+    tracking: -0.02em
+    lineHeight: 1.1
+    textCase: none
+    applies_to:
+      - website
+      - presentation
+    excluded_from:
+      - email
+    fallback:
+      - Helvetica Neue
+      - Arial
+    sample: Brand context, executable.
+  - styleId: type.style.body
+    name: Body
+    role: body
+    faceRef: type.body.1
+    faceFamily: Geist
+    fontValue: geist
+    sizeRef: type.scale.base
+    sizePx: 16
+    mobPx: 16
+    weight: 400
+    tracking: '0'
+    lineHeight: 1.55
+    textCase: none
+    applies_to:
+      - website
+      - email
+      - presentation
+    fallback:
+      - Helvetica Neue
+      - Arial
+    sample: Everything downstream references these token IDs.

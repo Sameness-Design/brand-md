@@ -1,0 +1,41 @@
+{
+  "$extensions": {
+    "sameness": {
+      "brand_version": "1.0.0",
+      "export_version": "1.0",
+      "contract_version": "2026-07-30",
+      "generated_at": "2026-08-29T05:09:36.199Z"
+    }
+  },
+  "color": {
+    "primary": {
+      "1": {
+        "$type": "color",
+        "$value": "#111111",
+        "$extensions": {
+          "sameness": {
+            "token_id": "color.primary.1",
+            "role": "primary",
+            "group": null
+          }
+        }
+      }
+    },
+    "neutral": {
+      "1": {
+        "$type": "color",
+        "$value": "#FAFAF8",
+        "$extensions": {
+          "sameness": {
+            "token_id": "color.neutral.1",
+            "role": "neutral",
+            "group": null
+          }
+        }
+      }
+    }
+  },
+  "typography": {},
+  "logo": {},
+  "motion": {}
+}

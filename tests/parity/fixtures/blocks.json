@@ -1,0 +1,352 @@
+{
+  "identity.essence": {
+    "premise": "Brands drift the moment they leave the room they were designed in.",
+    "mission": "Make brand executable by machines as well as people.",
+    "vision": "Every AI interaction carries the brand it belongs to."
+  },
+  "identity.purpose_values": {
+    "purpose": "End brand drift.",
+    "values": [
+      { "title": "Precision", "description": "Exact beats approximate, always." },
+      { "name": "Restraint", "behavioral_implication": "Say less; mean more." }
+    ]
+  },
+  "identity.positioning": {
+    "weAre": "Brand infrastructure.",
+    "weAreNot": "A design tool.",
+    "we_are_for": "Teams shipping with AI in the loop.",
+    "unlikeOthers": "We treat brand as data, not documentation.",
+    "oneLine": "The brand layer for AI."
+  },
+  "identity.personality": {
+    "archetype": "The Sage",
+    "traits": ["precise", "calm", "unhurried"],
+    "principles": [
+      { "type": "required", "rule": "Never overstate." },
+      { "type": "recommended", "rule": "Prefer the concrete noun." },
+      { "type": "required", "rule": "" }
+    ]
+  },
+  "identity.decisions": {
+    "source_story": { "title": "Origin", "text": "Founded to end brand drift." },
+    "decisions": [
+      {
+        "title": "One green, never two",
+        "because": "Recognition compounds; a second green halves it.",
+        "governs": ["color.palette", "color.combination"]
+      },
+      { "title": "No exclamation marks", "because": "Calm reads as certain.", "governs": ["tone.modulation"] }
+    ]
+  },
+
+  "voice.identity": {
+    "analogy": "A senior editor who has read everything.",
+    "notThis": "A hype man.",
+    "traits": ["precise", "warm", "unhurried"],
+    "povAnchors": ["Show, do not tell.", "Name the trade-off."],
+    "messagePillars": [{ "name": "Clarity", "description": "Say it plainly." }],
+    "brandPhrases": ["brand context", "source of truth"],
+    "recalibration": ["Read it aloud. If you would not say it, rewrite it."]
+  },
+  "voice.dimensions": {
+    "dimensions": { "formal": 6, "serious": 7, "respectful": 8, "enthusiastic": "4" },
+    "dimensionMeanings": { "formal": "Structured, not stiff.", "serious": "Dry, never grim." },
+    "adjectives": ["precise", "warm"],
+    "adjectiveMeaning": "Precise about facts, warm about people.",
+    "summary": "Considered and direct."
+  },
+  "tone.modulation": {
+    "behavioralRules": [
+      { "priority": "required", "enforcement": "mechanical", "rule": "No exclamation marks." },
+      { "priority": "recommended", "enforcement": "semantic", "rule": "Lead with the finding." }
+    ],
+    "vocabulary": {
+      "swaps": [{ "use": "use", "not": "utilize" }, { "use": "help", "not": "empower" }],
+      "banned": ["synergy", "game-changing"]
+    },
+    "channels": [
+      { "name": "Social post", "maxWords": 18, "note": "Lead with the point.", "constraint": "One idea only." },
+      { "name": "Product UI", "maxWords": 12, "dimensions": { "formal": 4 } },
+      { "name": "" }
+    ],
+    "mechanics": { "oxford_comma": true, "sentence_case_headings": true }
+  },
+  "tone.samples": {
+    "sampleSets": [
+      {
+        "id": "s1",
+        "channel": "email",
+        "audienceRef": "seg-1",
+        "intentBrief": "Welcome a new workspace owner.",
+        "do": {
+          "text": "Your workspace is ready.",
+          "whyMechanical": "Six words, no adverbs.",
+          "whySemantic": "States the fact and stops."
+        },
+        "dont": {
+          "text": "WELCOME!!! We are SO excited to have you!!!",
+          "failureModes": ["shouty", "generic"],
+          "whyMechanical": "Three exclamation marks.",
+          "whySemantic": "Performs enthusiasm instead of being useful.",
+          "rewriteDelta": "Cut the exclamation marks; state what is ready."
+        },
+        "closeButNotQuite": { "text": "Hi there, your workspace is all set up and ready to go.", "note": "Padding before the fact." }
+      },
+      { "id": "s2", "do": { "text": "Only one side written." } }
+    ],
+    "driftSignals": ["emoji creep", "exclamation marks returning"]
+  },
+  "voice.audience": {
+    "segments": [
+      {
+        "id": "seg-1",
+        "name": "Design system owner",
+        "role": ["Head of Design"],
+        "roleContext": "Owns the system.",
+        "knowledgeLevel": "expert",
+        "assumedKnowledge": ["design tokens", "WCAG"],
+        "doNotAssume": ["our product vocabulary"],
+        "contentObjective": "validate",
+        "emotionalPosture": ["sceptical", "time-poor"],
+        "fear": "Another tool that adds work.",
+        "want": "Governed consistency.",
+        "promptFragment": "Write for a senior design system owner who is short on time."
+      }
+    ],
+    "defaultSegment": "seg-1",
+    "clarificationPrompt": "Which audience is this for?"
+  },
+
+  "motion.principles": {
+    "philosophy": "Motion explains, it does not decorate.",
+    "brandAnalogy": "A calm elevator.",
+    "notThis": "A bouncing notification.",
+    "descriptors": ["settled", "deliberate"],
+    "antiDescriptors": ["bouncy", "springy"],
+    "behavioralConstraints": [
+      { "priority": "required", "enforcement": "mechanical", "title": "Never exceed 400ms", "description": "Longer reads as lag." }
+    ]
+  },
+  "motion.foundation": {
+    "tokens": [
+      { "id": "motion.standard.1", "ms": 300, "x1": 0.4, "y1": 0.0, "x2": 0.2, "y2": 1.0, "validIn": ["toggles"], "usageNote": "Ordinary state changes." },
+      { "id": "motion.entrance.1", "ms": 240, "x1": 0.0, "y1": 0.0, "x2": 0.2, "y2": 1.0, "desc": "Elements arriving." },
+      { "id": "" }
+    ],
+    "defaultToken": "motion.standard.1",
+    "cssPropertyRules": [{ "property": "transform", "allowed": true }]
+  },
+  "motion.safety.rules": {
+    "essential": ["Loading indicators"],
+    "decorative": ["Hover lifts", "Parallax"],
+    "reducedMotionRule": "Replace all decorative motion with an instant state change."
+  },
+  "motion.prompt_fragments": {
+    "outputTarget": "llm",
+    "samplePrompt": "Animate the launch with settled, deliberate motion under 400ms."
+  },
+
+  "color.palette": {
+    "colors": [
+      {
+        "id": "color.primary.1",
+        "title": "Deep Forest",
+        "hex": "184F35",
+        "role": "primary",
+        "proportion": 60,
+        "apiData": {
+          "ai_optimised_name": "deep forest green",
+          "name": "British racing green",
+          "pantone": "3435 C",
+          "perceptual_descriptors": ["deep", "muted", "natural"],
+          "mood_associations": ["premium", "grounded"],
+          "prompt_fragment": { "positive": "dark British racing green", "negative": "hunter green, olive" },
+          "drift_warnings": ["Do not drift toward olive."]
+        }
+      },
+      { "id": "color.neutral.1", "title": "Bone", "hex": "F4F1EA", "role": "neutral" },
+      { "id": "color.accent.1", "title": "Disabled", "hex": "CCCCCC", "role": "accent", "enabled": false },
+      { "id": "", "hex": "000000" },
+      { "id": "color.broken.1", "title": "Broken", "hex": "not-a-hex", "role": "" }
+    ]
+  },
+  "color.proportion": {
+    "proportions": [
+      {
+        "id": "ps-1",
+        "title": "Default surface",
+        "description": "Marketing pages.",
+        "colorProps": { "color.primary.1": 20, "color.neutral.1": 70 },
+        "contextOverrides": [{ "surface": "email", "note": "Lighter." }],
+        "violations": [{ "label": "Muddy", "description": "Primary above 40%." }]
+      },
+      { "id": "" }
+    ]
+  },
+  "color.combination": {
+    "pairs": [
+      { "id": "p1", "bgId": "color.primary.1", "fgId": "color.neutral.1", "pairType": "primary", "useCase": "Primary CTA", "recommendations": ["buttons", "headers"] },
+      { "id": "p2", "bgId": "color.primary.1" },
+      { "id": "p3" }
+    ]
+  },
+  "color.gradient": {
+    "gradients": [
+      {
+        "id": "grad-1",
+        "name": "Canopy",
+        "type": "linear",
+        "angle": 135,
+        "colorSpace": "sRGB",
+        "stops": [
+          { "hex": "184F35", "position": 0 },
+          { "hex": "F4F1EA", "position": 100 }
+        ],
+        "mood": "natural, deep, calm",
+        "promptFrag": "a deep forest-to-bone gradient",
+        "negativePrompt": "neon, rainbow"
+      },
+      { "id": "grad-2", "stops": [{ "hex": "184F35" }] }
+    ]
+  },
+  "color.scales": {
+    "scales": [
+      { "id": "scale-1", "name": "Forest ramp", "paletteId": "color.primary.1", "steps": { "100": "#E8F0EC", "500": "#184F35", "900": "#0A2117" } }
+    ],
+    "usageBands": [{ "band": "100-300", "usage": "backgrounds" }]
+  },
+
+  "type.typeface": {
+    "faces": [
+      {
+        "tokenId": "type.display.1",
+        "family": "Geist",
+        "fontValue": "geist",
+        "role": "display",
+        "weights": [400, 500, 700],
+        "fallback": ["Helvetica Neue", "Arial", "sans-serif"],
+        "tokens": [{ "tokenId": "type.display.1" }, { "tokenId": "type.headline.1" }],
+        "classification": "neo-grotesque sans-serif",
+        "moods": ["precise", "modern"],
+        "visualTraits": { "aperture": "open", "contrast": "low" },
+        "bestContexts": ["headlines"],
+        "avoidContexts": ["long-form body"],
+        "styleRefs": ["Helvetica Neue", "Inter"],
+        "promptLLM": "Write in a precise, modern register.",
+        "promptCode": "font-family: Geist, 'Helvetica Neue', Arial, sans-serif;",
+        "promptImg": "clean Swiss grotesque lettering",
+        "promptNeg": "script, handwritten, serif"
+      },
+      { "tokenId": "" }
+    ]
+  },
+  "type.scale": {
+    "steps": [
+      { "id": "type.scale.xl", "px": 48, "mob": 32, "tab": 40, "usage": "Page titles", "isBase": false },
+      { "id": "type.scale.base", "px": 16, "mob": 16, "usage": "Body", "isBase": true },
+      { "id": "" }
+    ],
+    "scaleMode": "modular",
+    "scaleBase": 16,
+    "scaleRatio": "1.25"
+  },
+  "type.styles": {
+    "styles": [
+      {
+        "styleId": "type.style.h1",
+        "name": "Heading 1",
+        "role": "display",
+        "faceRef": "type.display.1",
+        "faceFamily": "Geist",
+        "fontValue": "geist",
+        "sizeRef": "type.scale.xl",
+        "sizePx": 48,
+        "mobPx": 32,
+        "weight": 700,
+        "tracking": "-0.02em",
+        "lineHeight": 1.1,
+        "textCase": "none",
+        "applies_to": ["website", "presentation"],
+        "excluded_from": ["email"],
+        "fallback": ["Helvetica Neue", "Arial"],
+        "sample": "Brand context, executable."
+      }
+    ]
+  },
+  "type.guardrails": {
+    "rules": [
+      { "id": "g1", "enabled": true, "priority": "required", "enforcement": "mechanical", "title": "Never set body below 16px", "description": "Legibility floor." },
+      { "id": "g2", "enabled": false, "priority": "optional", "enforcement": "semantic", "title": "Avoid all caps in body" }
+    ]
+  },
+  "type.hierarchy": {
+    "sets": [
+      {
+        "id": "set-web",
+        "name": "Website stack",
+        "contexts": ["website"],
+        "levels": [
+          { "styleRef": "type.style.h1", "styleName": "Heading 1" },
+          { "styleId": "type.style.body", "styleName": "Body" },
+          "not-an-object"
+        ],
+        "dont_examples": [{ "label": "Skipped level", "desc": "H1 straight to body." }],
+        "body": "type.style.body"
+      }
+    ]
+  },
+  "type.specimen": {
+    "featuredTokens": [
+      { "tokenId": "type.display.1", "family": "Geist", "label": "Display", "fallback": ["Arial"], "weights": [400, 700] }
+    ],
+    "activeTokenId": "type.display.1",
+    "activeGlyph": "Aa"
+  },
+
+  "logo.variants": {
+    "formats": [
+      { "id": "logo.primary.1", "name": "Primary mark", "role": "primary", "colorMode": "light", "bgType": "light", "status": "approved", "usageNote": "Default everywhere.", "aiRule": "Never regenerate." },
+      { "id": "logo.wordmark.1", "name": "Wordmark", "role": "wordmark", "color_mode": "dark", "status": "" },
+      { "id": "", "name": "Orphan" }
+    ],
+    "containerHeight": 120
+  },
+  "logo.clearspace": {
+    "clearspaces": [
+      { "mode": "simple", "multiplier": 0.5, "lockupName": "logo.primary.1", "note": "Default." },
+      { "mode": "detail", "multiplier": 1, "symbolName": "mark.svg", "symbolWidth": 24, "symbolHeight": 24 },
+      { "mode": "custom", "multiplier": 1.5, "refBox": { "top": 0.8, "bottom": 0.8, "left": -1, "right": 2 } }
+    ]
+  },
+  "logo.minimum_size": {
+    "unit": "px",
+    "breakpoints": [
+      { "label": "Digital", "minVal": 24 },
+      { "label": "", "minVal": 16 }
+    ]
+  },
+  "logo.misuse": {
+    "autoRules": [
+      { "variant": "stretch", "type": "Stretching", "machine": "aspect_ratio != 1", "note": "Never distort.", "sev": "forbidden", "enabled": true }
+    ],
+    "customRules": [
+      { "type": "Recolouring", "machine": "fill != token", "note": "Use approved variants.", "sev": "discouraged" },
+      { "type": "", "note": "Blank type falls back to the slug default." }
+    ]
+  },
+  "logo.partnership": {
+    "rules": [
+      { "type": "do", "text": "Place our mark first in reading order." },
+      { "type": "dont", "text": "Never merge the two marks into one lockup." }
+    ],
+    "dividerStyle": "line",
+    "spacingMult": 1,
+    "clearMult": 1.5,
+    "sizingNote": "Partner mark matches our logomark height, never exceeds it."
+  },
+
+  "color.photography": {
+    "note": "Unregistered block type — must pass through untouched.",
+    "arbitrary": { "nested": ["values", 1, true] }
+  }
+}

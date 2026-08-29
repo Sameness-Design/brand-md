@@ -1,0 +1,61 @@
+faces:
+  - tokenId: type.display.1
+    family: Geist
+    fontValue: geist
+    role: display
+    weights:
+      - 400
+      - 500
+      - 700
+    fallback:
+      - Helvetica Neue
+      - Arial
+      - sans-serif
+    tokens:
+      - tokenId: type.display.1
+      - tokenId: type.headline.1
+    classification: neo-grotesque sans-serif
+    moods:
+      - precise
+      - modern
+    visualTraits:
+      aperture: open
+      contrast: low
+    bestContexts:
+      - headlines
+    avoidContexts:
+      - long-form body
+    styleRefs:
+      - Helvetica Neue
+      - Inter
+    promptLLM: Write in a precise, modern register.
+    promptCode: "font-family: Geist, 'Helvetica Neue', Arial, sans-serif;"
+    promptImg: clean Swiss grotesque lettering
+    promptNeg: script, handwritten, serif
+  - tokenId: type.body.1
+    family: Geist
+    fontValue: geist
+    role: body
+    weights:
+      - 400
+      - 500
+    fallback:
+      - Helvetica Neue
+      - Arial
+      - sans-serif
+    classification: neo-grotesque sans-serif
+    moods:
+      - plain
+      - legible
+    visualTraits:
+      aperture: open
+      contrast: low
+    bestContexts:
+      - long-form body
+      - UI
+    avoidContexts:
+      - display sizes above 32px
+    styleRefs:
+      - Inter
+      - Helvetica Neue
+    promptCode: "font-family: Geist, 'Helvetica Neue', Arial, sans-serif;"

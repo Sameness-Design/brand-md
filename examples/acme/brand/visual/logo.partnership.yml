@@ -1,0 +1,9 @@
+rules:
+  - type: do
+    text: Place our mark first in reading order.
+  - type: dont
+    text: Never merge the two marks into one lockup.
+dividerStyle: line
+spacingMult: 1
+clearMult: 1.5
+sizingNote: Partner mark matches our logomark height, never exceeds it.

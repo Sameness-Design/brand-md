@@ -1,0 +1,9 @@
+# The smallest source tree that compiles.
+#
+# Everything this brand does not define is reported in the built brand.md as an
+# explicit "not defined for this brand — ask for direction instead of inventing
+# it". That is the point: a small honest file is more useful to an AI than a
+# large speculative one.
+
+name: Minimal
+description: A brand that defines two colours and nothing else.

@@ -1,303 +1,238 @@
 # brand.md Specification
 
-Version: 0.1.0
+**Version 1.0 · Contract `2026-07-30`**
 
-`brand.md` is a structured Markdown file for AI-executable brand identity. It gives AI tools enough context to generate, select, write, and build in ways that respect the brand source of truth.
+*This specification text is licensed [CC BY 4.0](../LICENSE-SPEC). Implement it,
+fork it, extend it.*
 
-## File Location
-
-The recommended location is the project root:
-
-```text
-project/
-├── brand.md
-├── llms.txt
-├── design.md
-└── src/
-```
-
-For multi-brand or multi-product organizations, files may be nested:
-
-```text
-brands/
-├── parent-brand/
-│   └── brand.md
-├── product-a/
-│   └── brand.md
-└── product-b/
-    └── brand.md
-```
-
-## Design Principle
-
-Every major brand element should include three layers.
-
-| Layer | Required When | Purpose |
-|---|---|---|
-| Precision Layer | Exact values exist | Machine-verifiable values |
-| Semantic Layer | AI will generate or interpret output | Meaning, prompts, examples, and failure prevention |
-| Relationship Layer | Rules depend on context | Governance, dependencies, and selection logic |
-
-## Recommended Top-Level Structure
-
-```markdown
----
-brand: Example Brand
-brand_id: example-brand
-version: 1.0.0
-format: brand.md
-role: AI-executable brand identity
-canonical_source: https://example.com/.well-known/brand.json
-mcp: https://example.com/mcp
-design_tokens: https://example.com/tokens/design-tokens.json
 ---
 
-# Example Brand brand.md
+## 1. What this is
 
-## How To Use This File
-## Source Of Truth
-## Brand Identity
-## Voice System
-## Visual Foundation
-## Media DNA
-## AI Execution Rules
-## Task Recipes
+Brand Context is a way of writing a brand down so that software can execute it.
+
+It is not a document format. A brand described for a human reader and a brand
+described for a machine differ in what they must contain: a person reading
+"deep, premium green" and looking at a swatch has everything they need; a model
+generating an image has nothing it can use.
+
+The standard defines what must be present for the second case to work.
+
+## 2. The three layers
+
+Every element in a brand carries up to three layers. The names are literal and
+the separation is the whole design.
+
+### Precision layer
+
+The exact machine values. Hex codes, weights, durations, dimensions, token IDs.
+
+Precision values are facts. They are authored, never derived. An implementation
+must not compute, approximate, or substitute a precision value.
+
+### Semantic layer
+
+What the value means, in a form a generative model can act on.
+
+This is what most brand documentation lacks entirely. A hex code is precise and
+useless to an image model; "dark British racing green, deep and muted" is
+imprecise and effective. Both are needed, and they are not interchangeable.
+
+The semantic layer is *derived from* precision values and brand facts. Deriving
+it is legitimate and expected — it is a description of something that already
+exists. Inventing a precision value is not.
+
+Fields that carry the most weight in practice:
+
+| Field | Prevents |
+|---|---|
+| `nearest_established_name` | a model defaulting to the generic variant of a hue |
+| `prompt_fragment.negative` | drift into an adjacent colour or style |
+| `style_reference_fonts` | an arbitrary substitution when the real font is unavailable |
+| scored do/dont examples | voice guidance that cannot be checked |
+| `drift_warnings` | a reviewer missing a subtle failure |
+
+### Relationship layer
+
+When an element applies, what it may be combined with, and what constrains it.
+
+This is where a standard stops being a data format and starts being governance.
+Approved colour pairs mean an unlisted pair is *not approved* — the file can say
+no. `applies_to` means a style has surfaces it is for. `governed_by` means an
+identity decision constrains this block, and carries the reasoning with it.
+
+## 3. The universal envelope
+
+Every normalized block carries four fields beyond its layers.
+
+```json
+{
+  "retrieval_tags": ["color", "palette", "brand colors"],
+  "reading_instruction": "The Foundation palette — the source of every color value…",
+  "completeness": {
+    "required_filled": 2,
+    "required_total": 3,
+    "grade": "partial"
+  },
+  "meta": {
+    "provenance": "user_edited",
+    "generated_at": null,
+    "source_blocks": ["color.palette"]
+  }
+}
 ```
 
-## Front Matter
+**`reading_instruction`** is written for the agent reading the block, not for a
+human browsing it. It says how to use the block, including when not to.
 
-Recommended fields:
+**`completeness.grade`** is `empty`, `partial`, or `sufficient_for_generation`.
+This is the standard's most important honesty mechanism. A block graded `empty`
+is a block to ask about, not to guess at. An implementation must not inflate a
+grade — a block that looks filled but is not is worse than an empty one.
 
-| Field | Required | Description |
-|---|---:|---|
-| `brand` | Yes | Human-readable brand name |
-| `brand_id` | Yes | Stable machine-readable brand identifier |
-| `version` | Yes | Version of this brand file |
-| `format` | Yes | Must be `brand.md` |
-| `role` | Yes | Recommended: `AI-executable brand identity` |
-| `canonical_source` | No | URL for structured source of truth, usually `brand.json` |
-| `mcp` | No | Queryable MCP endpoint |
-| `design_tokens` | No | Design token export |
-| `generated_at` | No | Timestamp when generated |
+**`meta.provenance`** is one of `user_edited`, `imported`, `ai_generated`,
+`default`. A consumer weighing conflicting guidance should know which was
+written by a person.
 
-## Source Of Truth
+**`meta.source_blocks`** names the blocks this one derives from, so a consumer
+resolving a conflict knows which direction the dependency runs.
 
-The file should state where AI tools should go for exact data:
+## 4. Absence is content
 
-```markdown
-## Source Of Truth
+A brand that has not defined its video direction must say so:
 
-- Canonical manifest: https://example.com/.well-known/brand.json
-- MCP server: https://example.com/mcp
-- Design tokens: https://example.com/tokens/design-tokens.json
-- Full AI context: https://example.com/brand-context.md
-- llms.txt: https://example.com/llms.txt
+> Status: not defined for this brand. Do not invent Video guidance; ask for
+> direction instead.
+
+An implementation **must** render an explicit negative statement for a system
+the brand has not defined, rather than omitting the section.
+
+This is a correctness requirement, not a presentation choice. A model reading a
+document with no video section has no way to distinguish "this brand has no video
+guidance" from "the video guidance was not included in what I was given", and
+will resolve the ambiguity by inventing.
+
+## 5. Foundation and tokens
+
+Foundation is the primitive layer: colours, typefaces, logos and motion curves,
+each with a stable `token_id` of the form `<category>.<role>.<n>`.
+
+**Token IDs are permanent.** They are derived from the role at creation, and
+every downstream reference — colour pairs, scales, gradients, type styles,
+hierarchy sets — points at them. Renaming a role does not renumber the token.
+An implementation must not regenerate a token ID for an existing token.
+
+Everything downstream references Foundation by token ID. No block other than the
+palette may introduce a raw colour value.
+
+## 6. Governance
+
+`identity.decisions` connects brand narrative to the blocks it constrains:
+
+```yaml
+decisions:
+  - title: One green, never two
+    because: Recognition compounds; a second green halves it.
+    governs: [color.palette, color.combination]
 ```
 
-## Brand Identity
+An implementation must push these edges down into the governed blocks as
+`relationship_layer.governed_by`, each carrying the decision, its reasoning, and
+a `scope` — either `block`, or the id of the single item governed
+(`type.typeface#type.display.2`).
 
-Brand identity should include the strategic context that cannot be reliably scraped from a website.
+The reason for pushing rather than linking: a consumer reading `color.palette`
+should see the constraint on it without having to know the identity system
+exists, or having to resolve a reference to find out.
 
-Recommended blocks:
+Edges that resolve to nothing must be reported, not silently dropped.
 
-- Essence
-- Purpose and values
-- Positioning
-- Personality
-- Identity decisions
+## 7. Block catalogue
 
-Example:
+Thirty-one system blocks across four systems. Blocks marked **source** have
+nothing upstream of them; everything else derives from what they contain.
 
-```markdown
-## Brand Identity
+Blocks marked **[canvas]** are arrived at by building and adjusting rather than
+by recall — a type scale is tested at real sizes, a tint ramp is generated and
+then corrected by eye. They are part of the standard and any implementation must
+carry them, but an implementation without a visual editor should not solicit
+them: a guessed value that looks authoritative is worse than a stated gap.
 
-### Positioning
+### Identity — what the brand is
 
-- One-line position: AI-native brand guidelines that export understanding, not just documentation.
-- We are: a semantic brand infrastructure layer.
-- We are not: a static PDF, moodboard, or human-only guidelines portal.
+`identity.essence` **source** · `identity.purpose_values` ·
+`identity.positioning` · `identity.personality` · `identity.decisions`
 
-### Purpose And Values
+### Verbal — how it speaks
 
-- Purpose: Close the AI semantic gap in brand work.
-- Clarity: Every rule should be readable by humans and parseable by machines.
-- Control: The brand team remains the source of truth.
-- Portability: Brand context should travel into any workflow.
-```
+`voice.identity` **source** · `voice.dimensions` · `tone.modulation` ·
+`tone.samples` · `voice.audience`
 
-## Voice System
+### Visual — how it looks
 
-Voice should include behavior, scoring, examples, and channel modulation. AI tools need rules they can check, not just adjectives.
+Colour: `color.palette` **source** · `color.proportion` · `color.combination` ·
+`color.gradient` **[canvas]** · `color.scales` **[canvas]**
 
-Recommended blocks:
+Typography: `type.typeface` **source** · `type.guardrails` ·
+`type.scale` **[canvas]** · `type.styles` **[canvas]** ·
+`type.hierarchy` **[canvas]** · `type.specimen` **[canvas]**
 
-- Voice identity
-- Voice dimensions
-- Tone modulation
-- Tone samples
-- Audience
+Logo: `logo.variants` **source** · `logo.minimum_size` · `logo.misuse` ·
+`logo.clearspace` **[canvas]** · `logo.partnership` **[canvas]**
 
-Example:
+*(`color.photography` appears in the platform registry with no editor node and
+no export logic. It is a reserved name, not a block.)*
 
-```markdown
-## Voice System
+### Motion — how it moves
 
-### Voice Identity
+`motion.principles` **source** · `motion.foundation` · `motion.safety.rules` ·
+`motion.prompt_fragments` **[canvas]**
 
-- Brand analogy: A senior brand systems partner who can explain the rule and the reason.
-- Not this: Not vague, hype-heavy, or generic AI best practice.
-- Traits: clear, grounded, direct, AI-literate.
+### Media
 
-### Behavioral Rules
+Image, video and audio DNA blocks carry executable generation parameters.
+Imagery style sets are curatorial: named looks with approved reference images,
+which become executable only when they name an Image DNA block.
 
-- Explain the rule and the reason.
-- Prefer concrete source-backed language.
-- Keep functional UI copy short and low-ornament.
-```
+## 8. Surfaces
 
-## Visual Foundation
+A closed vocabulary of fourteen keys — `website`, `digital_product`, `email`,
+`social_post`, `social_story`, `digital_ad`, `ooh`, `video_content`, `podcast`,
+`thumbnail`, `presentation`, `print`, `physical_product`, `sonic_logo` — used by
+`applies_to` throughout.
 
-Visual foundation should include precision values and semantic guidance for AI image generation, UI generation, and fallback decisions.
+Unknown keys are dropped rather than carried, so a consumer matching a target
+placement never has to guess whether a key is meaningful.
 
-Recommended systems:
+Several surfaces carry a deliverable spec with exact pixel dimensions and safe
+zones. A consumer building for that surface uses them instead of guessing sizes.
 
-- Color
-- Typography
-- Logo
-- Motion
+## 9. Forward compatibility
 
-### Color
+A block type an implementation does not recognise **must** be carried through
+with its authored payload intact, not rejected.
 
-Color entries should include exact tokens and AI-optimized descriptions.
+This is what lets the standard grow without every implementation updating in
+lockstep. Consumers detect an uninterpreted block by the presence of a `payload`
+key and route its contents to the semantic layer — meaning without guaranteed
+structure, which is the honest reading of it.
 
-```markdown
-### color.primary.deep-forest
+## 10. Conformance
 
-- Hex: #184F35
-- CSS variable: --color-primary-deep-forest
-- Role: primary brand emphasis
-- AI-optimized name: dark British racing green
-- Perceptual descriptors: deep, muted, natural, cool green
-- Image prompt: dark British racing green, deep forest tone, muted and natural
-- Avoid confusing with: hunter green, olive, bright forest green
-- Usage rule: use for primary CTAs, headings, and key emphasis only.
-```
+An implementation conforms if, for the same source:
 
-### Typography
+1. Every registered block normalizes to the same three layers and envelope.
+2. Unregistered block types pass through untouched.
+3. Empty maps and empty lists remain distinguishable in serialised output.
+4. Absent systems render explicit negative statements.
+5. Token IDs are stable across reordering and deletion of neighbours.
+6. Unresolved references are reported rather than dropped.
 
-Typography entries should include classification and fallback logic.
+The reference implementations are the [Sameness](https://sameness.design)
+platform and this repository. `tests/parity/` diffs the two directly and is the
+practical definition of conformance.
 
-```markdown
-### type.display
+## 11. Known gaps
 
-- Family: Neue Haas Grotesk Display
-- Classification: neo-grotesque sans-serif
-- Character: clean, neutral, Swiss modernist, precise
-- Comparable fonts: Helvetica Neue, Aktiv Grotesk, Inter
-- Fallback stack: Helvetica Neue, Arial, sans-serif
-- Usage rule: use for display headlines and high-confidence editorial moments.
-```
-
-### Logo
-
-Logo guidance should prevent hallucinated logo generation.
-
-```markdown
-### Logo Rules
-
-- Use only approved logo files.
-- Do not recreate the logo in an AI image generator.
-- Generate imagery without the logo, then composite the official logo file in post.
-- Respect clearspace and minimum size rules.
-```
-
-### Motion
-
-Motion should be treated as a deliberate system.
-
-```markdown
-### Motion
-
-- Principle: motion should clarify state changes, not decorate static content.
-- Duration tokens: motion.duration.fast, motion.duration.standard, motion.duration.slow
-- Accessibility: respect reduced-motion preferences.
-```
-
-## Media DNA
-
-Media DNA describes generation guidance for imagery, video, and audio.
-
-Recommended fields:
-
-- camera and lens language
-- lighting
-- composition
-- color grading
-- subject behavior
-- negative prompts
-- channel-specific constraints
-
-## AI Execution Rules
-
-Every `brand.md` should include explicit behavior rules for AI tools:
-
-```markdown
-## AI Execution Rules
-
-- Use precision layers for exact values.
-- Use semantic layers for generation.
-- Use relationship layers for governance.
-- Prefer token references over raw values whenever a token exists.
-- When a token or rule is missing, ask for clarification instead of inventing.
-- Do not reverse engineer missing brand rules from a website or one execution channel.
-- For image generation, use semantic fields plus negative prompts and drift-prevention notes.
-- For UI implementation, reference design tokens and keep this file as brand identity context.
-```
-
-## Task Recipes
-
-Task recipes make the file operational.
-
-Recommended recipes:
-
-- writing copy
-- choosing colors
-- creating images
-- coding UI
-- adapting tone by channel
-- checking drift
-
-## Minimum Viable brand.md
-
-A minimal useful file should contain:
-
-- front matter
-- positioning
-- voice identity
-- color tokens with semantic descriptors
-- typography guidance
-- logo usage rules
-- AI execution rules
-- source of truth links
-
-## Complete brand.md
-
-A complete file should include:
-
-- identity system
-- voice system
-- visual foundation
-- media DNA
-- full graph appendix or structured source links
-- task recipes
-- governance and dependency rules
-- MCP or structured manifest links when available
-
-## Versioning
-
-Use semantic versioning for the file where possible:
-
-- major: strategic brand system change
-- minor: new system, section, or supported workflow
-- patch: copy edit, clarification, or non-breaking rule refinement
-
+The contract is not finished. Gaps are recorded in
+[CHANGELOG.md](CHANGELOG.md) rather than papered over.

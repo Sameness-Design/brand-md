@@ -1,0 +1,13 @@
+proportions:
+  - id: ps-1
+    title: Default surface
+    description: Marketing pages.
+    colorProps:
+      color.primary.1: 20
+      color.neutral.1: 70
+    contextOverrides:
+      - surface: email
+        note: Lighter.
+    violations:
+      - label: Muddy
+        description: Primary above 40%.

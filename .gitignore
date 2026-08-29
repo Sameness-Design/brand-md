@@ -1,8 +1,13 @@
-.DS_Store
 node_modules/
-dist/
-build/
-.env
-.env.*
+*.tsbuildinfo
+.DS_Store
 *.log
+.env
+.vitest/
 
+# Build output of the packages themselves.
+packages/*/dist/
+
+# Example outputs are deliberately committed: they are the golden files the
+# test suite and `brand-context check` compare against.
+!examples/*/dist/

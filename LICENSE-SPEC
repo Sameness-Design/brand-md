@@ -1,0 +1,16 @@
+# Licence for the specification text
+
+Everything under `spec/` — the written `brand.md` specification — is licensed under
+the **Creative Commons Attribution 4.0 International Licence (CC BY 4.0)**.
+
+    https://creativecommons.org/licenses/by/4.0/
+
+You are free to share and adapt the specification text, including commercially,
+provided you give appropriate credit and indicate if changes were made.
+
+All code in this repository — everything under `packages/`, `skill/`, `examples/`
+and `tests/` — is licensed separately under the Apache Licence 2.0. See `LICENSE`.
+
+The split is deliberate. A standard should be freely quotable, forkable and
+implementable by anyone, including competitors. The tooling carries a patent
+grant so companies can adopt it without a legal review.

@@ -1,0 +1,11 @@
+scales:
+  - id: scale-1
+    name: Forest ramp
+    paletteId: color.primary.1
+    steps:
+      "100": "#E8F0EC"
+      "500": "#184F35"
+      "900": "#0A2117"
+usageBands:
+  - band: 100-300
+    usage: backgrounds

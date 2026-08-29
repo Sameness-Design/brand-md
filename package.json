@@ -1,0 +1,30 @@
+{
+  "name": "brand-md",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The open specification and toolkit for executable brand context.",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/schema",
+    "packages/core",
+    "packages/cli"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "typecheck": "tsc --build --force",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:parity": "vitest run tests/parity",
+    "clean": "tsc --build --clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10",
+    "yaml": "^2.6.1"
+  },
+  "type": "module"
+}

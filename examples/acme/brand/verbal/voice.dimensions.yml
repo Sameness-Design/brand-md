@@ -1,0 +1,13 @@
+dimensions:
+  formal: 6
+  serious: 7
+  respectful: 8
+  enthusiastic: "4"
+dimensionMeanings:
+  formal: Structured, not stiff.
+  serious: Dry, never grim.
+adjectives:
+  - precise
+  - warm
+adjectiveMeaning: Precise about facts, warm about people.
+summary: Considered and direct.

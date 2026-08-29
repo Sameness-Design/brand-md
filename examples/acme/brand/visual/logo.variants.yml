@@ -1,0 +1,16 @@
+formats:
+  - id: logo.primary.1
+    name: Primary mark
+    role: primary
+    colorMode: light
+    bgType: light
+    status: approved
+    usageNote: Default everywhere.
+    aiRule: Never regenerate.
+  - id: logo.wordmark.1
+    name: Wordmark
+    role: wordmark
+    color_mode: dark
+    status: approved
+    usageNote: Use where the mark alone lacks context.
+containerHeight: 120

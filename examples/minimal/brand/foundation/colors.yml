@@ -1,0 +1,9 @@
+- token_id: color.primary.1
+  display_name: Ink
+  hex: '#111111'
+  role: primary
+
+- token_id: color.neutral.1
+  display_name: Paper
+  hex: '#FAFAF8'
+  role: neutral
